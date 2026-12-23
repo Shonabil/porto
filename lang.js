@@ -298,8 +298,8 @@
       id: "<span class=\"hl\">Web developer</span> berdedikasi dan <span class=\"hl\">mahasiswa teknik informatika semester 5</span> di Politeknik IDN Bogor. Saya membangun aplikasi web yang andal dan skalabel dengan fokus kuat pada sistem backend — API, basis data, dan logika server yang bersih.",
     },
     "rm.profile.p2": {
-      en: "I have shipped <span class=\"hl\">8+ personal and academic projects</span>, from service management systems to learning games and mobile apps, always applying best practices in structure, security, and maintainability.",
-      id: "Saya telah menyelesaikan <span class=\"hl\">8+ proyek pribadi dan akademik</span>, mulai dari sistem manajemen layanan hingga game edukasi dan aplikasi mobile, selalu menerapkan praktik terbaik dalam struktur, keamanan, dan kemudahan perawatan.",
+      en: "I have shipped <span class=\"hl\">10+ personal and academic projects</span>, from service management systems to learning games and mobile apps, always applying best practices in structure, security, and maintainability.",
+      id: "Saya telah menyelesaikan <span class=\"hl\">10+ proyek pribadi dan akademik</span>, mulai dari sistem manajemen layanan hingga game edukasi dan aplikasi mobile, selalu menerapkan praktik terbaik dalam struktur, keamanan, dan kemudahan perawatan.",
     },
     "rm.contact": { en: "Contact", id: "Kontak" },
     "rm.education": { en: "Education", id: "Pendidikan" },
@@ -333,6 +333,118 @@
       id: "Tertarik dengan Proyek Ini?",
     },
     "ps.other": { en: "View Other Projects", id: "Lihat Proyek Lainnya" },
+
+
+    /* ============ 2026 ADDITIONS ============ */
+    "home.latest": { en: "Latest work — 2026", id: "Karya terbaru — 2026" },
+    "cnt.toast.email": {
+      en: "Please enter a valid email address.",
+      id: "Masukkan alamat email yang valid.",
+    },
+    "abt.workflow": { en: "My Workflow", id: "Alur Kerjaku" },
+    "abt.wf.idea": { en: "Idea", id: "Ide" },
+    "abt.wf.design": { en: "Design", id: "Desain" },
+    "abt.wf.code": { en: "Code", id: "Kode" },
+    "abt.wf.test": { en: "Test", id: "Uji" },
+    "abt.wf.deploy": { en: "Deploy", id: "Rilis" },
+    "abt.wf.iterate": { en: "Iterate", id: "Ulangi" },
+    "abt.wf.repeat": { en: "Repeat", id: "Ulang" },
+    "prj.intro": {
+      en: 'Ten projects so far — web apps, mobile apps, and games. The newest, from 2026: a collaborative <a href="project/robloxgame.html">Roblox game</a> and a 3D <a href="project/hideandseek.html">Hide and Seek</a> in the browser.',
+      id: 'Sepuluh proyek sejauh ini — aplikasi web, aplikasi mobile, dan game. Yang terbaru, dari 2026: <a href="project/robloxgame.html">game Roblox</a> kolaborasi dan <a href="project/hideandseek.html">Hide and Seek</a> 3D di browser.',
+    },
+    "prj.f.all": { en: "All", id: "Semua" },
+    "prj.f.web": { en: "Web App", id: "Aplikasi Web" },
+    "prj.f.mobile": { en: "Mobile", id: "Mobile" },
+    "prj.f.game": { en: "Game", id: "Game" },
+    "prj.new": { en: "New · 2026", id: "Baru · 2026" },
+    "prj.tag9": { en: "Project 09", id: "Proyek 09" },
+    "prj.tag10": { en: "Project 10", id: "Proyek 10" },
+    "prj.n9": { en: "09 — Game", id: "09 — Game" },
+    "prj.n10": { en: "10 — Game", id: "10 — Game" },
+    "prj.d9": {
+      en: "Collaborative Roblox game built with a partner: daily quests, global leaderboards, redeem codes, pets, and 3D flashlights with particle effects.",
+      id: "Game Roblox kolaborasi bersama partner: quest harian, leaderboard global, kode redeem, pet, dan senter 3D dengan efek partikel.",
+    },
+    "prj.d10": {
+      en: "3D hide-and-seek in the browser: walk the rooms as the seeker, spot chameleons camouflaged into the furniture, and catch them with paint.",
+      id: "Petak umpet 3D di browser: kelilingi ruangan sebagai pencari, temukan bunglon yang berkamuflase di perabot, dan tangkap dengan cat.",
+    },
+    "rm.tl.roblox": { en: "Roblox Game (collaboration)", id: "Game Roblox (kolaborasi)" },
+    "rm.tl.roblox.desc": {
+      en: "Built gameplay systems for a collaborative Roblox game: daily quests, global leaderboards, redeem codes, and 3D flashlight models with particle effects.",
+      id: "Membangun sistem gameplay untuk game Roblox kolaborasi: quest harian, leaderboard global, kode redeem, dan model senter 3D dengan efek partikel.",
+    },
+    "rm.tl.hide": { en: "Hide and Seek 3D", id: "Hide and Seek 3D" },
+    "rm.tl.hide.desc": {
+      en: "Built a 3D hide-and-seek game in the browser: first-person seeker, camouflaged chameleons, joystick/WASD controls, and three difficulty levels.",
+      id: "Membangun game petak umpet 3D di browser: pencari first-person, bunglon berkamuflase, kontrol joystick/WASD, dan tiga tingkat kesulitan.",
+    },
+    "rb.ov1": {
+      en: '<span class="highlight">Roblox Game</span> is a collaborative game I build together with a partner in Roblox Studio. Players explore worlds, catch creatures with a portal flashlight, train and sell pets, and grow stronger over time.',
+      id: '<span class="highlight">Game Roblox</span> adalah game kolaborasi yang saya bangun bersama partner di Roblox Studio. Pemain menjelajahi dunia, menangkap makhluk dengan senter portal, melatih dan menjual pet, lalu makin kuat seiring waktu.',
+    },
+    "rb.ov2": {
+      en: "My work focuses on gameplay systems and game feel: progression loops that bring players back every day, and visual effects that make every catch and upgrade feel rewarding.",
+      id: "Fokus saya pada sistem gameplay dan game feel: loop progres yang membuat pemain kembali setiap hari, dan efek visual yang membuat setiap tangkapan dan upgrade terasa memuaskan.",
+    },
+    "rb.featIntro": {
+      en: 'A game built around <span class="highlight">daily progression</span>, <span class="highlight">competition</span>, and <span class="highlight">flashy effects</span>.',
+      id: 'Game yang dibangun di atas <span class="highlight">progres harian</span>, <span class="highlight">kompetisi</span>, dan <span class="highlight">efek mencolok</span>.',
+    },
+    "rb.f1t": { en: "Daily Quests", id: "Quest Harian" },
+    "rb.f1d": { en: "Repeatable daily quests that reset every midnight, with a bonus for completing them all.", id: "Quest harian berulang yang reset tiap tengah malam, dengan bonus jika menyelesaikan semuanya." },
+    "rb.f2t": { en: "Global Leaderboards", id: "Leaderboard Global" },
+    "rb.f2d": { en: "Top 10 players by coins and by catches, shown in an in-game Rank panel.", id: "10 pemain teratas berdasarkan koin dan tangkapan, ditampilkan di panel Rank dalam game." },
+    "rb.f3t": { en: "Redeem Codes", id: "Kode Redeem" },
+    "rb.f3d": { en: "Redeemable codes that grant coins and gems, easy to add through game configuration.", id: "Kode redeem yang memberi koin dan gem, mudah ditambah lewat konfigurasi game." },
+    "rb.f4t": { en: "3D Flashlights", id: "Senter 3D" },
+    "rb.f4d": { en: "Twelve flashlight tiers modeled in 3D — the shop and hotbar render the real model you hold.", id: "Dua belas tier senter dimodelkan 3D — shop dan hotbar menampilkan model asli yang kamu pegang." },
+    "rb.f5t": { en: "Particle Effects", id: "Efek Partikel" },
+    "rb.f5d": { en: "Heavy particle effects on catches, upgrades, and portals for maximum game feel.", id: "Efek partikel maksimal pada tangkapan, upgrade, dan portal untuk game feel terbaik." },
+    "rb.f6t": { en: "Pets &amp; Economy", id: "Pet &amp; Ekonomi" },
+    "rb.f6d": { en: "Catch, train on treadmills, favorite, and sell pets with a balanced in-game economy.", id: "Tangkap, latih di treadmill, tandai favorit, dan jual pet dengan ekonomi game yang seimbang." },
+    "rb.dp1": {
+      en: "Development happens in a shared Git repository with versioned code synced into Roblox Studio, so features are reviewed and shipped in small, tested commits.",
+      id: "Pengembangan dilakukan di repositori Git bersama dengan kode berversi yang disinkronkan ke Roblox Studio, sehingga fitur ditinjau dan dirilis dalam commit kecil yang teruji.",
+    },
+    "rb.dp2": {
+      en: 'Built with <span class="highlight">Lua</span> in <span class="highlight">Roblox Studio</span>, the game uses modular server systems for quests, leaderboards, inventory, and economy, plus client-side UI and effects.',
+      id: 'Dibangun dengan <span class="highlight">Lua</span> di <span class="highlight">Roblox Studio</span>, game ini memakai sistem server modular untuk quest, leaderboard, inventaris, dan ekonomi, plus UI dan efek di sisi klien.',
+    },
+    "hs.ov1": {
+      en: '<span class="highlight">Hide and Seek 3D</span> is a browser game inspired by camouflage hide-and-seek games. You walk through a living room, kitchen, and garden as the seeker, looking for chameleons that blend into the furniture.',
+      id: '<span class="highlight">Hide and Seek 3D</span> adalah game browser terinspirasi game petak umpet kamuflase. Kamu berjalan di ruang tamu, dapur, dan taman sebagai pencari, mencari bunglon yang menyatu dengan perabot.',
+    },
+    "hs.ov2": {
+      en: "Spot one, aim carefully, and catch it with a splash of paint. Combos, hints, and a timer keep every round tense — and three difficulty levels change how well the chameleons hide.",
+      id: "Temukan satu, bidik dengan hati-hati, dan tangkap dengan cipratan cat. Combo, petunjuk, dan timer membuat tiap ronde menegangkan — dan tiga tingkat kesulitan mengubah seberapa baik bunglon bersembunyi.",
+    },
+    "hs.featIntro": {
+      en: 'A small game about <span class="highlight">looking closely</span>: camouflage, aim, and combo scoring.',
+      id: 'Game kecil tentang <span class="highlight">mengamati dengan teliti</span>: kamuflase, bidikan, dan skor combo.',
+    },
+    "hs.f1t": { en: "First-Person Seeker", id: "Pencari First-Person" },
+    "hs.f1d": { en: "Walk the rooms freely and drag to look around, on desktop or phone.", id: "Berjalan bebas di ruangan dan seret untuk melihat sekeliling, di desktop atau HP." },
+    "hs.f2t": { en: "Camouflaged Chameleons", id: "Bunglon Berkamuflase" },
+    "hs.f2d": { en: "Chameleons take on the colors and patterns of the furniture they hide on.", id: "Bunglon mengambil warna dan pola perabot tempat mereka bersembunyi." },
+    "hs.f3t": { en: "Paint Catch", id: "Tangkap dengan Cat" },
+    "hs.f3d": { en: "Aim and press Catch to splash paint — precision shots build your combo.", id: "Bidik dan tekan Tangkap untuk menyipratkan cat — tembakan presisi membangun combo." },
+    "hs.f4t": { en: "Joystick &amp; WASD", id: "Joystick &amp; WASD" },
+    "hs.f4d": { en: "Virtual joystick on mobile, WASD plus mouse on desktop.", id: "Joystick virtual di HP, WASD plus mouse di desktop." },
+    "hs.f5t": { en: "Hints &amp; Pause", id: "Petunjuk &amp; Jeda" },
+    "hs.f5d": { en: "Stuck? Spend a hint to narrow the search, or pause and breathe.", id: "Buntu? Pakai petunjuk untuk mempersempit pencarian, atau jeda sebentar." },
+    "hs.f6t": { en: "Three Difficulties", id: "Tiga Kesulitan" },
+    "hs.f6d": { en: "Easy, normal, and hard change chameleon count, camouflage, and time.", id: "Mudah, normal, dan sulit mengubah jumlah bunglon, kamuflase, dan waktu." },
+    "hs.dp1": {
+      en: "The game started as a simple 2D hide-and-seek, then was rebuilt in 3D so searching a room feels physical — checking behind sofas and under tables matters.",
+      id: "Game ini berawal dari petak umpet 2D sederhana, lalu dibangun ulang dalam 3D agar mencari di ruangan terasa fisik — memeriksa belakang sofa dan bawah meja jadi penting.",
+    },
+    "hs.dp2": {
+      en: 'Built with <span class="highlight">JavaScript</span> and <span class="highlight">WebGL 3D</span> in the browser, with touch and keyboard controls, score and combo systems, and responsive layouts for phone and desktop.',
+      id: 'Dibangun dengan <span class="highlight">JavaScript</span> dan <span class="highlight">WebGL 3D</span> di browser, dengan kontrol sentuh dan keyboard, sistem skor dan combo, serta layout responsif untuk HP dan desktop.',
+    },
+    "ft.skip": { en: "Skip to content", id: "Lewati ke konten" },
 
     /* ============ FOOTER ============ */
     "ft.rights": {
@@ -798,6 +910,8 @@
       "aquatrack.html": "AquaTrack — Project Detail",
       "timeandtodo.html": "Flowly — Project Detail",
       "monopoligame.html": "Game Monopoli — Project Detail",
+      "robloxgame.html": "Roblox Game — Project Detail",
+      "hideandseek.html": "Hide and Seek 3D — Project Detail",
     },
     id: {
       "index.html": "Nabil — Pengembang Kreatif",
@@ -815,6 +929,8 @@
       "aquatrack.html": "AquaTrack — Detail Proyek",
       "timeandtodo.html": "Flowly — Detail Proyek",
       "monopoligame.html": "Game Monopoli — Detail Proyek",
+      "robloxgame.html": "Game Roblox — Detail Proyek",
+      "hideandseek.html": "Hide and Seek 3D — Detail Proyek",
     },
   };
 
@@ -824,6 +940,7 @@
       "Backend Engineer",
       "Laravel Developer",
       "API Builder",
+      "Game Developer",
       "Problem Solver",
     ],
     id: [
@@ -831,6 +948,7 @@
       "Backend Engineer",
       "Laravel Developer",
       "Pembuat API",
+      "Pengembang Game",
       "Pemecah Masalah",
     ],
   };
@@ -876,7 +994,7 @@
   function injectToggle() {
     var style = document.createElement("style");
     style.textContent =
-      '.lang-toggle{display:inline-flex;align-items:center;gap:0.2rem;padding:0.3rem 0.45rem;border:1px solid rgba(200,162,122,0.4);border-radius:999px;background:rgba(200,162,122,0.08);cursor:pointer;font-family:"Inter",system-ui,sans-serif;font-size:0.64rem;font-weight:700;letter-spacing:0.08em;color:#666;line-height:1;transition:border-color .3s ease,background .3s ease;-webkit-user-select:none;user-select:none}.lang-toggle:hover{border-color:#c8a27a;background:rgba(200,162,122,0.15)}.lang-toggle .lang-btn{padding:0.22rem 0.5rem;border-radius:999px;transition:all .3s ease;color:#666}.lang-toggle .lang-btn.active{background:#c8a27a;color:#fff}';
+      '.lang-toggle{display:inline-flex;align-items:center;gap:0.2rem;padding:0.3rem 0.45rem;border:1px solid rgba(200,162,122,0.4);border-radius:999px;background:rgba(200,162,122,0.08);cursor:pointer;font-family:"Inter",system-ui,sans-serif;font-size:0.64rem;font-weight:700;letter-spacing:0.08em;color:#666;line-height:1;transition:border-color .3s ease,background .3s ease;-webkit-user-select:none;user-select:none}.lang-toggle:hover{border-color:#c8a27a;background:rgba(200,162,122,0.15)}.lang-toggle .lang-btn{padding:0.22rem 0.5rem;border-radius:999px;transition:all .3s ease;color:#666}.lang-toggle .lang-btn.active{background:#7d5f3d;color:#fff}';
     document.head.appendChild(style);
 
     var buttons = [];
@@ -927,7 +1045,7 @@
 
     var style = document.createElement("style");
     style.textContent =
-      '.site-footer{position:relative;z-index:5;margin-top:0;padding:2.2rem 8vw;border-top:1px solid rgba(200,162,122,0.18);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;background:transparent}.site-footer *{font-family:"Inter",system-ui,sans-serif}.site-footer-brand{display:flex;flex-direction:column;gap:0.2rem}.site-footer-name{font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#111}.site-footer-tag{font-size:0.62rem;letter-spacing:0.06em;color:#666}.site-footer-nav{display:flex;gap:1.6rem;align-items:center}.site-footer-nav a{font-size:0.68rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#666;text-decoration:none;transition:color .3s ease}.site-footer-nav a:hover{color:#c8a27a}.site-footer-social{display:flex;gap:0.9rem;align-items:center}.site-footer-social a{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,0.14);border-radius:50%;color:#666;transition:all .3s ease}.site-footer-social a:hover{border-color:#c8a27a;color:#c8a27a;transform:translateY(-2px)}.site-footer-social svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.site-footer-social svg.wa{fill:currentColor;stroke:none}.site-footer-bottom{width:100%;display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding-top:1.1rem;border-top:1px solid rgba(0,0,0,0.06);font-size:0.62rem;color:#999;letter-spacing:0.05em}@media (max-width:768px){.site-footer{padding:1.6rem 5vw}.site-footer-nav{display:none}.site-footer-social{order:2}.site-footer-bottom{font-size:0.55rem}}';
+      '.site-footer{position:relative;z-index:5;margin-top:0;padding:2.2rem 8vw;border-top:1px solid rgba(200,162,122,0.18);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;background:transparent}.site-footer *{font-family:"Inter",system-ui,sans-serif}.site-footer-brand{display:flex;flex-direction:column;gap:0.2rem}.site-footer-name{font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#111}.site-footer-tag{font-size:0.62rem;letter-spacing:0.06em;color:#666}.site-footer-nav{display:flex;gap:1.6rem;align-items:center}.site-footer-nav a{font-size:0.68rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#666;text-decoration:none;transition:color .3s ease}.site-footer-nav a:hover{color:#c8a27a}.site-footer-social{display:flex;gap:0.9rem;align-items:center}.site-footer-social a{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,0.14);border-radius:50%;color:#666;transition:all .3s ease}.site-footer-social a:hover{border-color:#c8a27a;color:#c8a27a;transform:translateY(-2px)}.site-footer-social svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.site-footer-social svg.wa{fill:currentColor;stroke:none}.site-footer-bottom{width:100%;display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding-top:1.1rem;border-top:1px solid rgba(0,0,0,0.06);font-size:0.62rem;color:#6f6f6f;letter-spacing:0.05em}@media (max-width:768px){.site-footer{padding:1.6rem 5vw}.site-footer-nav{display:none}.site-footer-social{order:2}.site-footer-bottom{font-size:0.55rem}}';
     document.head.appendChild(style);
 
     var icons = {
@@ -980,8 +1098,26 @@
     document.body.appendChild(footer);
   }
 
+  function injectSkipLink() {
+    var target =
+      document.querySelector("main") ||
+      document.querySelector(".container") ||
+      document.querySelector(".stage") ||
+      document.querySelector("h1");
+    if (!target) return;
+    if (!target.id) target.id = "main-content";
+    target.setAttribute("tabindex", "-1");
+    var a = document.createElement("a");
+    a.className = "skip-link";
+    a.href = "#" + target.id;
+    a.setAttribute("data-i18n", "ft.skip");
+    a.textContent = "Skip to content";
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+
   injectFooter();
   injectToggle();
+  injectSkipLink();
   apply();
 
   window.Lang = {

@@ -3,10 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c8a27a" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <title>Home — Nabil</title>
+  <link rel="canonical" href="https://shonabil.github.io/porto/home.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Home — Nabil" />
+  <meta property="og:description" content="Muhammad Syafwan Nabil — Web Developer & Backend Engineer based in Balikpapan, Indonesia." />
+  <meta property="og:image" content="https://shonabil.github.io/porto/images/foto.jpg" />
+  <meta property="og:url" content="https://shonabil.github.io/porto/home.html" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="description" content="Muhammad Syafwan Nabil — Web Developer & Backend Engineer based in Balikpapan, Indonesia." />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
@@ -392,14 +402,15 @@
     }
   </style>
   <script src="lang.js" defer></script>
+  <link rel="stylesheet" href="site.css" />
 </head>
 <body>
 
   <nav class="top-nav">
     <a href="index.html" class="back-btn">← Menu</a>
     <a href="resume.html" class="nav-link">Resume</a>
-    <a href="https://www.linkedin.com/in/muhammad-syafwan-nabil-75a3003a6/" class="nav-link" target="_blank">LinkedIn</a>
-    <a href="https://github.com/Shonabil" class="nav-link" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/muhammad-syafwan-nabil-75a3003a6/" class="nav-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/Shonabil" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 
   <div id="boxes-3d"></div>
@@ -429,7 +440,7 @@
 
       <div class="stats-row">
         <div class="stat">
-          <div class="stat-num">8<span>+</span></div>
+          <div class="stat-num">10<span>+</span></div>
           <div class="stat-label" data-i18n="home.stat.projects">Projects</div>
         </div>
         <div class="stat-divider"></div>
@@ -454,6 +465,14 @@
         </a>
       </div>
 
+      <div class="latest-work">
+        <div class="latest-work-label" data-i18n="home.latest">Latest work — 2026</div>
+        <div class="latest-work-list">
+          <a href="project/robloxgame.html"><span class="lw-year">NEW</span> Roblox Game <span aria-hidden="true">→</span></a>
+          <a href="project/hideandseek.html"><span class="lw-year">NEW</span> Hide and Seek 3D <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -461,12 +480,19 @@
 
   <div class="number-deco">01</div>
 
-  <script type="module" src="js/boxes3d.js"></script>
+  <script>
+    if (window.innerWidth > 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const load3d = () => import('./js/boxes3d.js').catch(() => {});
+      if ('requestIdleCallback' in window) requestIdleCallback(load3d, { timeout: 2500 });
+      else setTimeout(load3d, 600);
+    }
+  </script>
 
   <script>
     // ── Role typing cycle ──
-    let roles = ['Web Developer', 'Backend Engineer', 'Laravel Developer', 'API Builder', 'Problem Solver'];
-    let roleIdx = 0, charIdx = 0, deleting = false;
+    let roles = ['Web Developer', 'Backend Engineer', 'Laravel Developer', 'API Builder', 'Game Developer', 'Problem Solver'];
+    let roleIdx = 0, charIdx = 0, deleting = false, typeTimer = null;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const roleEl = document.getElementById('roleText');
 
     function typeRole() {
@@ -478,16 +504,17 @@
         roleEl.textContent = current.slice(0, --charIdx);
         if (charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; }
       }
-      setTimeout(typeRole, deleting ? 45 : 90);
+      typeTimer = setTimeout(typeRole, deleting ? 45 : 90);
     }
-    setTimeout(typeRole, 1800);
+    if (reduceMotion) { roleEl.textContent = roles[0]; } else { typeTimer = setTimeout(typeRole, 1800); }
 
     // ── Language change: swap roles ──
     document.addEventListener('langchange', function (e) {
       if (e.detail && e.detail.roles) roles = e.detail.roles;
       roleIdx = 0; charIdx = 0; deleting = false;
-      roleEl.textContent = '';
-      setTimeout(typeRole, 600);
+      clearTimeout(typeTimer);
+      roleEl.textContent = roles[0];
+      if (!reduceMotion) { roleEl.textContent = ''; typeTimer = setTimeout(typeRole, 600); }
     });
   </script>
 

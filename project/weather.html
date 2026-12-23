@@ -3,10 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c8a27a" />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <title>Weather App — Project Detail</title>
+  <link rel="canonical" href="https://shonabil.github.io/porto/project/weather.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Weather App — Project Detail" />
+  <meta property="og:description" content="Weather Dashboard — real-time weather app with beautiful visualizations, forecasts, and location-based updates using external APIs." />
+  <meta property="og:image" content="https://shonabil.github.io/porto/images/foto.jpg" />
+  <meta property="og:url" content="https://shonabil.github.io/porto/project/weather.html" />
+  <meta name="twitter:card" content="summary_large_image" />
     <meta name="description" content="Weather Dashboard — real-time weather app with beautiful visualizations, forecasts, and location-based updates using external APIs." />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap"
       rel="stylesheet"
@@ -610,13 +620,14 @@
       }
     </style>
     <script src="../lang.js" defer></script>
-  </head>
+    <link rel="stylesheet" href="../site.css" />
+</head>
   <body>
     <nav class="top-nav" id="navbar">
-      <a href="/projects.html" class="back-btn" data-i18n="ps.back">← Back to Projects</a>
+      <a href="../projects.html" class="back-btn" data-i18n="ps.back">← Back to Projects</a>
       <div style="display: flex; gap: 1.5rem">
-        <a href="/index.html" class="nav-link" data-i18n="ps.menu">Menu</a>
-        <a href="/contact.html" class="nav-link" data-i18n="ps.contact">Contact</a>
+        <a href="../index.html" class="nav-link" data-i18n="ps.menu">Menu</a>
+        <a href="../contact.html" class="nav-link" data-i18n="ps.contact">Contact</a>
       </div>
     </nav>
 
@@ -624,7 +635,7 @@
     <section class="hero">
       <div class="hero-text-inner">
         <div class="hero-num">02</div>
-        <div class="hero-title">Weather Dashboard</div>
+        <h1 class="hero-title">Weather Dashboard</h1>
         <div class="hero-sub">Real-Time · Forecast · Location</div>
       </div>
     </section>
@@ -667,7 +678,7 @@
 
         <div class="features-grid">
           <div class="feature-item">
-            <i class="fa-solid fa-cloud-sun feature-icon"></i>
+            <i class="fa-solid fa-cloud-sun feature-icon" aria-hidden="true"></i>
             <h3 data-i18n="we.f1t">Real-Time Weather</h3>
             <p data-i18n="we.f1d">
               Live weather updates with current temperature, humidity, wind
@@ -676,7 +687,7 @@
           </div>
 
           <div class="feature-item">
-            <i class="fa-solid fa-calendar-days feature-icon"></i>
+            <i class="fa-solid fa-calendar-days feature-icon" aria-hidden="true"></i>
             <h3 data-i18n="we.f2t">7-Day Forecast</h3>
             <p data-i18n="we.f2d">
               Detailed weekly weather predictions with daily high/low
@@ -685,7 +696,7 @@
           </div>
 
           <div class="feature-item">
-            <i class="fa-solid fa-location-dot feature-icon"></i>
+            <i class="fa-solid fa-location-dot feature-icon" aria-hidden="true"></i>
             <h3 data-i18n="we.f3t">Location Search</h3>
             <p data-i18n="we.f3d">
               Search weather for any city worldwide with automatic geolocation
@@ -694,7 +705,7 @@
           </div>
 
           <div class="feature-item">
-            <i class="fa-solid fa-wind feature-icon"></i>
+            <i class="fa-solid fa-wind feature-icon" aria-hidden="true"></i>
             <h3 data-i18n="we.f4t">Weather Details</h3>
             <p data-i18n="we.f4d">
               Comprehensive meteorological data including UV index, visibility,
@@ -703,7 +714,7 @@
           </div>
 
           <div class="feature-item">
-            <i class="fa-solid fa-mobile-screen-button feature-icon"></i>
+            <i class="fa-solid fa-mobile-screen-button feature-icon" aria-hidden="true"></i>
             <h3 data-i18n="we.f5t">Responsive Design</h3>
             <p data-i18n="we.f5d">
               Fully optimized interface that works flawlessly on mobile phones,
@@ -712,7 +723,7 @@
           </div>
 
           <div class="feature-item">
-            <i class="fa-solid fa-palette feature-icon"></i>
+            <i class="fa-solid fa-palette feature-icon" aria-hidden="true"></i>
             <h3 data-i18n="we.f6t">Dynamic Themes</h3>
             <p data-i18n="we.f6d">
               Beautiful weather-based backgrounds and animations that change
@@ -764,8 +775,8 @@
       <div class="cta-section section reveal">
         <h2 class="cta-title" data-i18n="ps.cta">Interested in this Project?</h2>
         <div class="cta-buttons">
-          <a href="/contact.html" class="btn" data-i18n="cta">Get In Touch</a>
-          <a href="/projects.html" class="btn" data-i18n="ps.other">View Other Projects</a>
+          <a href="../contact.html" class="btn" data-i18n="cta">Get In Touch</a>
+          <a href="../projects.html" class="btn" data-i18n="ps.other">View Other Projects</a>
         </div>
       </div>
     </div>

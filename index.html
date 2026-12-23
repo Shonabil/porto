@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c8a27a" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <title>Nabil — Creative Developer</title>
   <meta name="description" content="Muhammad Syafwan Nabil — Web Developer & Backend Engineer. Explore my portfolio of projects, skills, and contact information." />
 
+  <link rel="canonical" href="https://shonabil.github.io/porto/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Muhammad Syafwan Nabil — Creative Developer" />
   <meta property="og:description" content="Web Developer & Backend Engineer. Explore my portfolio of projects, skills, and contact information." />
-  <meta property="og:image" content="images/foto.jpg" />
+  <meta property="og:image" content="https://shonabil.github.io/porto/images/foto.jpg" />
   <meta property="og:url" content="https://shonabil.github.io/porto/" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
@@ -853,6 +857,7 @@
     }
   </style>
   <script src="lang.js" defer></script>
+  <link rel="stylesheet" href="site.css" />
 </head>
 <body>
 
@@ -870,8 +875,8 @@
       <span data-i18n="idx.status">Available</span>
     </div>
     <a href="resume.html" class="nav-link">Resume</a>
-    <a href="https://www.linkedin.com/in/muhammad-syafwan-nabil-75a3003a6/" class="nav-link" target="_blank">LinkedIn</a>
-    <a href="https://github.com/Shonabil" class="nav-link" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/muhammad-syafwan-nabil-75a3003a6/" class="nav-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/Shonabil" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 
   <div class="stage">
@@ -894,7 +899,7 @@
         <span class="word-number">02</span>
         <div style="position:relative;">
           <span class="line-accent"></span>
-          <a href="home.html">
+          <a href="about.html">
             <div class="word-container">
               <div class="word" data-i18n="idx.word.about">ABOUT</div>
             </div>
@@ -961,7 +966,7 @@
           <!-- CRT screen -->
           <div class="tv-screen">
             <img class="tv-photo" id="tvPhoto"
-              src="images/foto.jpg" alt="Profile" />
+              src="images/foto.jpg" alt="Muhammad Syafwan Nabil" fetchpriority="high" decoding="async" />
             <div class="tv-noise"></div>
             <div class="tv-scanlines"></div>
             <!-- VHS overlay -->
@@ -990,7 +995,7 @@
       <!-- Polaroid -->
       <div class="tv-polaroid" style="transform: translateZ(20px) rotate(-4deg);">
         <div class="tv-polaroid-img">
-          <img src="images/tv_profile.jpg" alt="polaroid" />
+          <img src="images/tv_profile.jpg" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="tv-polaroid-label" data-i18n="idx.tv.polaroid">Keep Building</div>
       </div>
@@ -1017,11 +1022,13 @@
       <div class="nav-dot"></div>
       <div class="nav-dot"></div>
     </div>
-    <span class="bottom-label">© 2025 Nabil</span>
+    <span class="bottom-label">© <span id="yearNow">2026</span> Nabil</span>
   </div>
 
   <script>
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
     // ── Custom Cursor ──
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cursor = document.getElementById('cursor');
     const ring   = document.getElementById('cursor-ring');
     let mx = 0, my = 0, rx = 0, ry = 0;
@@ -1079,7 +1086,7 @@
       const container = wrapper.querySelector('.word-container');
 
       wrapper.addEventListener('mousemove', e => {
-        if (window.innerWidth <= 768) return;
+        if (window.innerWidth <= 768 || reduceMotion) return;
         const rect = container.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width;
         const py = (e.clientY - rect.top)  / rect.height;
@@ -1125,7 +1132,7 @@
       tvTick();
 
       document.addEventListener('mousemove', e => {
-        if (window.innerWidth <= 768) return;
+        if (window.innerWidth <= 768 || reduceMotion) return;
         const nx = (e.clientX / window.innerWidth)  * 2 - 1;
         const ny = (e.clientY / window.innerHeight) * 2 - 1;
         tvTRy = nx * 22;
