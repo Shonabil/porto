@@ -31,7 +31,7 @@
   function setTheme(theme, save) {
     document.documentElement.setAttribute("data-theme", theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#14100b" : "#17130c");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#171310" : "#c8a27a");
     if (save) {
       try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
     }
