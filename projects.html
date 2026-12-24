@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#17130c" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <title>Projects — Nabil</title>
   <link rel="canonical" href="https://shonabil.github.io/porto/projects.html" />
@@ -273,8 +274,10 @@
     }
   </style>
   <script src="lang.js" defer></script>
+  <script src="site.js" defer></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="site.css" />
+  <script>try{var th=localStorage.getItem("portfolio-theme");if(!th)th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
 </head>
 <body>
 
@@ -293,12 +296,29 @@
     <h1 class="page-title" data-i18n="prj.title">MY WORK.</h1>
     <p class="projects-intro" data-i18n="prj.intro">Ten projects so far — web apps, mobile apps, and games. The newest, from 2026: a collaborative <a href="project/robloxgame.html">Roblox game</a> and a 3D <a href="project/hideandseek.html">Hide and Seek</a> in the browser.</p>
 
+    <div class="project-tools">
     <div class="filter-bar" role="group" aria-label="Filter projects">
       <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="prj.f.all">All</button>
       <button type="button" class="filter-btn" data-filter="web" aria-pressed="false" data-i18n="prj.f.web">Web App</button>
       <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false" data-i18n="prj.f.mobile">Mobile</button>
       <button type="button" class="filter-btn" data-filter="game" aria-pressed="false" data-i18n="prj.f.game">Game</button>
+      <button type="button" class="filter-btn" data-filter="fav" aria-pressed="false" data-i18n="prj.f.fav">Favorites</button>
     </div>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="project-search" data-i18n-ph="prj.search.ph" placeholder="Search projects, tech, keywords..." aria-label="Search projects" />
+      </div>
+      <label class="sort-box"><span data-i18n="prj.sort.label">Sort</span>
+        <select id="project-sort">
+          <option value="default" data-i18n="prj.sort.default">Featured</option>
+          <option value="newest" data-i18n="prj.sort.newest">Newest</option>
+          <option value="name" data-i18n="prj.sort.name">Name A–Z</option>
+        </select>
+      </label>
+      <button type="button" id="project-view" class="view-btn" aria-pressed="false" aria-label="List view" title="List view"><i class="fa-solid fa-list" aria-hidden="true"></i></button>
+      <span class="project-count" id="project-count" aria-live="polite"></span>
+    </div>
+    <p class="project-empty" id="project-empty" hidden><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span data-i18n="prj.empty">No projects match. Try another keyword or filter.</span></p>
 
     <div class="projects-grid">
 
@@ -579,21 +599,6 @@
 
   <div class="number-deco">03</div>
 
-  <script>
-    // Project filter
-    (function projectFilter() {
-      var btns = document.querySelectorAll('.filter-btn');
-      var cards = document.querySelectorAll('.project-card');
-      btns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-          var f = btn.getAttribute('data-filter');
-          cards.forEach(function (card) {
-            card.hidden = f !== 'all' && card.getAttribute('data-cat') !== f;
-          });
-        });
-      });
-    })();
-  </script>
+  <!-- filter + pencarian: site.js -->
 </body>
 </html>

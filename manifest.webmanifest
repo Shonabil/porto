@@ -1,0 +1,19 @@
+{
+  "name": "Nabil \u2014 Portfolio",
+  "short_name": "Nabil",
+  "description": "Portfolio of Muhammad Syafwan Nabil \u2014 Web Developer & Game Developer in Balikpapan.",
+  "lang": "en",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f3ead8",
+  "theme_color": "#17130c",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

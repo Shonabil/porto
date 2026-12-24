@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shonabil.github.io/porto/sitemap.xml

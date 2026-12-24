@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#17130c" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <title>Home — Nabil</title>
   <link rel="canonical" href="https://shonabil.github.io/porto/home.html" />
@@ -402,8 +403,13 @@
     }
   </style>
   <script src="lang.js" defer></script>
+  <script src="site.js" defer></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="site.css" />
+  <script>try{var th=localStorage.getItem("portfolio-theme");if(!th)th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Muhammad Syafwan Nabil","url":"https://shonabil.github.io/porto/","jobTitle":"Web Developer","address":{"@type":"PostalAddress","addressLocality":"Balikpapan","addressCountry":"ID"},"sameAs":["https://github.com/Shonabil","https://www.linkedin.com/in/muhammad-syafwan-nabil-75a3003a6/"]}
+  </script>
 </head>
 <body>
 
@@ -439,6 +445,7 @@
         <span data-i18n="home.desc">I design and build <span class="hl">reliable, scalable web applications</span> with a strong focus on backend systems — APIs, databases, and clean server-side logic that powers modern user experiences.</span>
       </p>
 
+      <p class="avail-badge"><span class="status-dot" aria-hidden="true"></span><span data-i18n="svc.avail">Available for freelance — promo for the first 3 clients</span> · <span class="wita-clock">Balikpapan WITA</span></p>
       <div class="stats-row">
         <div class="stat">
           <div class="stat-num">10<span>+</span></div>
@@ -471,6 +478,7 @@
         <div class="latest-work-list">
           <a href="project/robloxgame.html"><span class="lw-year">NEW</span> Roblox Game <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a href="project/hideandseek.html"><span class="lw-year">NEW</span> Hide and Seek 3D <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <button type="button" class="btn btn-secondary game-cta" data-open-game><i class="fa-solid fa-gamepad" aria-hidden="true"></i><span data-i18n="game.cta">Play mini game</span></button>
         </div>
       </div>
 
@@ -518,6 +526,8 @@
       if (!reduceMotion) { roleEl.textContent = ''; typeTimer = setTimeout(typeRole, 600); }
     });
   </script>
+
+
 
 <div class="ticker" aria-hidden="true"><div class="ticker-track">Web Developer <i class="fa-solid fa-asterisk"></i> Game Developer <i class="fa-solid fa-asterisk"></i> Backend <i class="fa-solid fa-asterisk"></i> Balikpapan <i class="fa-solid fa-asterisk"></i> Always Building <i class="fa-solid fa-asterisk"></i> Web Developer <i class="fa-solid fa-asterisk"></i> Game Developer <i class="fa-solid fa-asterisk"></i> Backend <i class="fa-solid fa-asterisk"></i> Balikpapan <i class="fa-solid fa-asterisk"></i> Always Building <i class="fa-solid fa-asterisk"></i> Web Developer <i class="fa-solid fa-asterisk"></i> Game Developer <i class="fa-solid fa-asterisk"></i> Backend <i class="fa-solid fa-asterisk"></i> Balikpapan <i class="fa-solid fa-asterisk"></i> Always Building <i class="fa-solid fa-asterisk"></i> Web Developer <i class="fa-solid fa-asterisk"></i> Game Developer <i class="fa-solid fa-asterisk"></i> Backend <i class="fa-solid fa-asterisk"></i> Balikpapan <i class="fa-solid fa-asterisk"></i> Always Building <i class="fa-solid fa-asterisk"></i> </div></div>
 </body>

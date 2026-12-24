@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#17130c" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <title>About — Nabil</title>
   <link rel="canonical" href="https://shonabil.github.io/porto/about.html" />
@@ -397,8 +398,13 @@
     }
   </style>
   <script src="lang.js" defer></script>
+  <script src="site.js" defer></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="site.css" />
+  <script>try{var th=localStorage.getItem("portfolio-theme");if(!th)th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Muhammad Syafwan Nabil","url":"https://shonabil.github.io/porto/","jobTitle":"Web Developer","address":{"@type":"PostalAddress","addressLocality":"Balikpapan","addressCountry":"ID"},"sameAs":["https://github.com/Shonabil","https://www.linkedin.com/in/muhammad-syafwan-nabil-75a3003a6/"]}
+  </script>
 </head>
 <body>
 
@@ -486,6 +492,17 @@
     </div>
 
     <div class="content-grid">
+<div class="gh-live" id="github-live">
+        <div class="latest-work-label"><i class="fa-brands fa-github" aria-hidden="true"></i> <span data-i18n="gh.title">GitHub, live</span></div>
+        <div class="gh-stats">
+          <div><strong data-gh="repos">–</strong><span data-i18n="gh.repos">Public repos</span></div>
+          <div><strong data-gh="followers">–</strong><span data-i18n="gh.followers">Followers</span></div>
+          <div><strong data-gh="lang">–</strong><span data-i18n="gh.lang">Top language</span></div>
+        </div>
+        <p class="gh-note" data-i18n="gh.note">Live from the GitHub API, cached for an hour.</p>
+        <button type="button" class="btn btn-secondary game-cta" data-open-game><i class="fa-solid fa-gamepad" aria-hidden="true"></i><span data-i18n="game.cta">Play mini game</span></button>
+      </div>
+
       <div class="content-section">
         <h2 class="section-heading" data-i18n="abt.story">My Story</h2>
         <p class="text-block" data-i18n="abt.p1">
