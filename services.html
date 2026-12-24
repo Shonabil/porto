@@ -106,36 +106,99 @@
     </section>
 
     
-    <section aria-labelledby="calc-heading" id="kalkulator">
-      <h2 class="section-title svc-heading" id="calc-heading"><i class="fa-solid fa-calculator" aria-hidden="true"></i> <span data-i18n="calc.title">Estimate your price</span></h2>
+    <section aria-labelledby="calc-heading" id="kalkulator" class="calc-section">
+      <p class="calc-flag"><i class="fa-solid fa-calculator" aria-hidden="true"></i> <span data-i18n="calc.flag">Instant estimate — no sign-up</span></p>
+      <h2 class="section-title svc-heading" id="calc-heading"><span data-i18n="calc.title">Estimate your price</span></h2>
       <p class="projects-intro" data-i18n="calc.intro">Pick a package and extras — get an instant estimate, then send the summary to WhatsApp.</p>
-      <div class="calc-card">
-        <div class="calc-field">
-          <label for="calc-type" data-i18n="calc.type">Website type</label>
-          <select id="calc-type">
-            <option value="starter">Starter — Rp499rb</option>
-            <option value="bisnis">Bisnis — Rp999rb</option>
-            <option value="company">Company Profile — Rp1.999jt</option>
-          </select>
+
+      <div class="calc-layout">
+        <div class="calc-card calc-options">
+          <fieldset class="calc-field">
+            <legend data-i18n="calc.type">Website type</legend>
+            <div class="calc-types" role="radiogroup" aria-label="Website type">
+              <label class="calc-type-card">
+                <input type="radio" name="calc-type" value="starter" checked />
+                <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+                <strong>Starter</strong>
+                <span data-i18n="calc.t.starter">1 page, promo</span>
+                <em>Rp499<span data-i18n="svc.rb">k</span></em>
+              </label>
+              <label class="calc-type-card">
+                <input type="radio" name="calc-type" value="bisnis" />
+                <i class="fa-solid fa-store" aria-hidden="true"></i>
+                <strong data-i18n="svc.p2.name">Business</strong>
+                <span data-i18n="calc.t.bisnis">Catalog + testimonials</span>
+                <em>Rp999<span data-i18n="svc.rb">k</span></em>
+              </label>
+              <label class="calc-type-card">
+                <input type="radio" name="calc-type" value="company" />
+                <i class="fa-solid fa-building" aria-hidden="true"></i>
+                <strong>Company Profile</strong>
+                <span data-i18n="calc.t.company">Up to 5 pages</span>
+                <em>Rp1.999<span data-i18n="svc.jt">M</span></em>
+              </label>
+            </div>
+            <p class="calc-included"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span data-i18n="calc.included">Every package includes: photo gallery, maps/location, contact form, and a floating WhatsApp button.</span></p>
+          </fieldset>
+
+          <div class="calc-field">
+            <label for="calc-pages"><span data-i18n="calc.pages">Number of pages</span>: <output id="calc-pages-out">1</output></label>
+            <input type="range" id="calc-pages" min="1" max="10" value="1" aria-describedby="calc-pages-note" />
+            <small id="calc-pages-note" data-i18n="calc.pages.note">Extra pages beyond the package: +Rp200k each.</small>
+          </div>
+
+          <fieldset class="calc-field">
+            <legend data-i18n="calc.addons">Extras</legend>
+            <div class="calc-addons">
+              <label class="calc-addon-card"><input type="checkbox" class="calc-addon" data-key="catalog" value="300000" /><i class="fa-solid fa-store" aria-hidden="true"></i><span data-i18n="calc.item.catalog">Full product/menu catalog</span><em>+Rp300<span data-i18n="svc.rb">k</span></em></label>
+              <label class="calc-addon-card"><input type="checkbox" class="calc-addon" data-key="cart" value="350000" /><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span data-i18n="calc.item.cart">Cart with WhatsApp checkout</span><em>+Rp350<span data-i18n="svc.rb">k</span></em></label>
+              <label class="calc-addon-card"><input type="checkbox" class="calc-addon" data-key="booking" value="250000" /><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span data-i18n="calc.item.booking">Booking / reservation form</span><em>+Rp250<span data-i18n="svc.rb">k</span></em></label>
+              <label class="calc-addon-card"><input type="checkbox" class="calc-addon" data-key="multilang" value="400000" /><i class="fa-solid fa-language" aria-hidden="true"></i><span data-i18n="calc.item.multilang">Multi-language (ID/EN)</span><em>+Rp400<span data-i18n="svc.rb">k</span></em></label>
+              <label class="calc-addon-card"><input type="checkbox" class="calc-addon" data-key="copy" value="150000" /><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span data-i18n="calc.item.copy">Copywriting help</span><em>+Rp150<span data-i18n="svc.rb">k</span></em></label>
+              <label class="calc-addon-card"><input type="checkbox" class="calc-addon" data-key="logo" value="200000" /><i class="fa-solid fa-shapes" aria-hidden="true"></i><span data-i18n="calc.item.logo">Simple logo</span><em>+Rp200<span data-i18n="svc.rb">k</span></em></label>
+              <label class="calc-addon-card"><input type="checkbox" class="calc-addon" data-key="seo" value="200000" /><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span data-i18n="calc.item.seo">Extra SEO setup</span><em>+Rp200<span data-i18n="svc.rb">k</span></em></label>
+              <label class="calc-addon-card"><input type="checkbox" class="calc-addon" data-key="maintenance" data-monthly="1" value="250000" /><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><span data-i18n="calc.item.maintenance">Monthly maintenance</span><em>Rp250<span data-i18n="svc.rb">k</span><span data-i18n="calc.permonth">/month</span></em></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="calc-field">
+            <legend data-i18n="calc.timeline">Timeline</legend>
+            <div class="calc-types calc-timelines">
+              <label class="calc-type-card">
+                <input type="radio" name="calc-timeline" value="standard" checked />
+                <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                <strong data-i18n="calc.tl.standard">Standard</strong>
+                <span class="calc-days" data-days-standard>2–3 <span data-i18n="calc.days">days</span></span>
+                <em data-i18n="calc.included.price">Included</em>
+              </label>
+              <label class="calc-type-card">
+                <input type="radio" name="calc-timeline" value="express" />
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                <strong data-i18n="calc.tl.express">Express</strong>
+                <span class="calc-days" data-days-express>1–2 <span data-i18n="calc.days">days</span></span>
+                <em>+30%</em>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="calc-field">
+            <label for="calc-business" data-i18n="calc.business">Business name (optional)</label>
+            <input type="text" id="calc-business" autocomplete="organization" data-i18n-ph="calc.business.ph" placeholder="e.g. Kedai Kopi Senja" />
+          </div>
         </div>
-        <div class="calc-field">
-          <label for="calc-pages"><span data-i18n="calc.pages">Number of pages</span>: <output id="calc-pages-out">1</output></label>
-          <input type="range" id="calc-pages" min="1" max="10" value="1" />
-          <small data-i18n="calc.pages.note">Extra pages beyond the package: +Rp200k each.</small>
-        </div>
-        <fieldset class="calc-field">
-          <legend data-i18n="calc.addons">Extras</legend>
-          <label class="calc-check"><input type="checkbox" class="calc-addon" value="300000" /> <span data-i18n="calc.a.catalog">Full product catalog (+Rp300k)</span></label>
-          <label class="calc-check"><input type="checkbox" class="calc-addon" value="250000" /> <span data-i18n="calc.a.booking">Booking / order form to WhatsApp (+Rp250k)</span></label>
-          <label class="calc-check"><input type="checkbox" class="calc-addon" value="200000" /> <span data-i18n="calc.a.seo">Extra SEO setup (+Rp200k)</span></label>
-          <label class="calc-check"><input type="checkbox" class="calc-addon" value="150000" /> <span data-i18n="calc.a.copy">Copywriting help (+Rp150k)</span></label>
-        </fieldset>
-        <div class="calc-result" aria-live="polite">
-          <div><span data-i18n="calc.total">Estimate</span><strong id="calc-total">Rp499.000</strong></div>
-          <div><span data-i18n="calc.dp">50% deposit</span><strong id="calc-dp">Rp249.500</strong></div>
-        </div>
-        <button type="button" class="btn btn-primary svc-cta" id="calc-send"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="calc.send">Send estimate to WhatsApp</span></button>
-        <p class="svc-note" data-i18n="calc.note">Estimate only — final price is confirmed on WhatsApp after a short brief.</p>
+
+        <aside class="calc-card calc-summary" aria-live="polite">
+          <h3 class="calc-summary-title"><i class="fa-solid fa-receipt" aria-hidden="true"></i> <span data-i18n="calc.summary">Your estimate</span></h3>
+          <ul class="calc-lines" id="calc-lines"></ul>
+          <div class="calc-result">
+            <div><span data-i18n="calc.total">Estimate</span><strong id="calc-total">Rp499.000</strong></div>
+            <div><span data-i18n="calc.dp">50% deposit</span><strong id="calc-dp">Rp249.500</strong></div>
+          </div>
+          <p class="calc-remaining"><span data-i18n="calc.remaining">Remaining after the site is online</span>: <strong id="calc-remaining">Rp249.500</strong></p>
+          <p class="calc-monthly" id="calc-monthly" hidden></p>
+          <button type="button" class="btn btn-primary svc-cta calc-send" id="calc-send"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="calc.send">Send estimate to WhatsApp</span></button>
+          <p class="svc-note" data-i18n="calc.note">Estimate only — final price is confirmed on WhatsApp after a short brief.</p>
+        </aside>
       </div>
     </section>
 

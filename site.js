@@ -476,51 +476,113 @@
     }
   }
 
-  /* ---------- kalkulator estimasi harga (services) ---------- */
+  /* ---------- kalkulator estimasi harga (flagship, services) ---------- */
   var calc = document.getElementById("kalkulator");
   if (calc) {
-    var basePrices = { starter: 499000, bisnis: 999000, company: 1999000 };
-    var typeSel = calc.querySelector("#calc-type");
+    var PACKAGES = {
+      starter: { price: 499000, includedPages: 1, days: [2, 3], expressDays: [1, 2],
+        name: { en: "Starter (1 page, promo)", id: "Starter (1 halaman, promo)" } },
+      bisnis: { price: 999000, includedPages: 1, days: [3, 5], expressDays: [2, 3],
+        name: { en: "Business", id: "Bisnis" } },
+      company: { price: 1999000, includedPages: 5, days: [5, 7], expressDays: [3, 4],
+        name: { en: "Company Profile (up to 5 pages)", id: "Company Profile (sampai 5 halaman)" } },
+    };
+    var EXTRA_PAGE = 200000, EXPRESS_RATE = 0.3;
     var pagesInput = calc.querySelector("#calc-pages");
     var pagesOut = calc.querySelector("#calc-pages-out");
+    var linesEl = calc.querySelector("#calc-lines");
     var totalEl = calc.querySelector("#calc-total");
     var dpEl = calc.querySelector("#calc-dp");
-    var sendBtn = calc.querySelector("#calc-send");
-    function fmt(n) { return "Rp" + n.toLocaleString("id-ID"); }
-    function calcTotal() {
-      var type = typeSel.value;
-      var included = type === "company" ? 5 : 1;
-      var extraPages = Math.max(0, (+pagesInput.value || included) - included);
-      var total = basePrices[type] + extraPages * 200000;
-      calc.querySelectorAll(".calc-addon:checked").forEach(function (c) { total += +c.value; });
-      pagesOut.textContent = pagesInput.value;
-      totalEl.textContent = fmt(total);
-      dpEl.textContent = fmt(Math.round(total / 2));
-      return total;
+    var remainingEl = calc.querySelector("#calc-remaining");
+    var monthlyEl = calc.querySelector("#calc-monthly");
+    var businessInput = calc.querySelector("#calc-business");
+    function fmt(n) { return "Rp" + Math.round(n).toLocaleString("id-ID"); }
+    function selected(name) {
+      var r = calc.querySelector('input[name="' + name + '"]:checked');
+      return r ? r.value : "";
     }
-    function summary() {
+    function compute() {
       var L = lang();
-      var typeName = typeSel.options[typeSel.selectedIndex].textContent.trim();
-      var addons = [];
+      var type = selected("calc-type") || "starter";
+      var pkg = PACKAGES[type];
+      var pages = Math.max(1, +pagesInput.value || 1);
+      var extraPages = Math.max(0, pages - pkg.includedPages);
+      var lines = [{ label: (L === "id" ? "Paket " : "Package: ") + pkg.name[L], amount: pkg.price }];
+      if (extraPages > 0) {
+        lines.push({
+          label: (L === "id" ? "Halaman tambahan × " : "Extra pages × ") + extraPages,
+          amount: extraPages * EXTRA_PAGE,
+        });
+      }
+      var monthly = 0;
       calc.querySelectorAll(".calc-addon:checked").forEach(function (c) {
-        addons.push(c.closest("label").textContent.trim().replace(/\s+/g, " "));
+        var label = t("calc.item." + c.getAttribute("data-key"), c.getAttribute("data-key"));
+        if (c.getAttribute("data-monthly")) {
+          monthly += +c.value;
+          lines.push({ label: label + " (" + t("calc.permonth", "/month") + ")", amount: +c.value, monthly: true });
+        } else {
+          lines.push({ label: label, amount: +c.value });
+        }
       });
-      var total = calcTotal();
-      var lines = L === "id"
-        ? ["Halo Nabil, saya mau estimasi website:", "- Jenis: " + typeName, "- Halaman: " + pagesInput.value,
-           addons.length ? "- Tambahan: " + addons.join(", ") : "- Tambahan: -",
-           "- Estimasi: " + fmt(total) + " (DP 50%: " + fmt(Math.round(total / 2)) + ")"]
-        : ["Hi Nabil, I'd like a website estimate:", "- Type: " + typeName, "- Pages: " + pagesInput.value,
-           addons.length ? "- Add-ons: " + addons.join(", ") : "- Add-ons: -",
-           "- Estimate: " + fmt(total) + " (50% deposit: " + fmt(Math.round(total / 2)) + ")"];
-      return lines.join("\n");
+      var subtotal = lines.reduce(function (s, l) { return s + (l.monthly ? 0 : l.amount); }, 0);
+      var express = selected("calc-timeline") === "express";
+      var expressFee = express ? Math.round(subtotal * EXPRESS_RATE) : 0;
+      if (express) lines.push({ label: t("calc.tl.express", "Express") + " (+30%)", amount: expressFee });
+      var total = subtotal + expressFee;
+      var days = express ? pkg.expressDays : pkg.days;
+      return { type: type, pkg: pkg, pages: pages, lines: lines, subtotal: subtotal,
+        express: express, expressFee: expressFee, total: total,
+        dp: Math.round(total / 2), remaining: total - Math.round(total / 2),
+        monthly: monthly, days: days };
     }
-    calc.addEventListener("input", calcTotal);
-    calc.addEventListener("change", calcTotal);
-    sendBtn.addEventListener("click", function () {
-      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(summary()), "_blank", "noopener");
+    function render() {
+      var r = compute();
+      pagesOut.textContent = r.pages;
+      var std = calc.querySelector("[data-days-standard]");
+      var exp = calc.querySelector("[data-days-express]");
+      if (std) std.innerHTML = r.pkg.days[0] + "–" + r.pkg.days[1] + ' <span data-i18n="calc.days">' + t("calc.days", "days") + "</span>";
+      if (exp) exp.innerHTML = r.pkg.expressDays[0] + "–" + r.pkg.expressDays[1] + ' <span data-i18n="calc.days">' + t("calc.days", "days") + "</span>";
+      linesEl.innerHTML = r.lines.map(function (l) {
+        return "<li><span>" + l.label + "</span><strong>" + fmt(l.amount) +
+          (l.monthly ? t("calc.permonth", "/month") : "") + "</strong></li>";
+      }).join("");
+      totalEl.textContent = fmt(r.total);
+      dpEl.textContent = fmt(r.dp);
+      remainingEl.textContent = fmt(r.remaining);
+      if (r.monthly > 0) {
+        monthlyEl.hidden = false;
+        monthlyEl.textContent = "+ " + fmt(r.monthly) + t("calc.permonth", "/month") +
+          " — " + t("calc.item.maintenance", "Monthly maintenance");
+      } else monthlyEl.hidden = true;
+      return r;
+    }
+    function waMessage() {
+      var L = lang(), r = compute();
+      var biz = businessInput && businessInput.value.trim();
+      var head = L === "id"
+        ? "Halo Nabil, saya mau bikin website" + (biz ? " buat " + biz : "") + ". Ini estimasi dari kalkulator portofolio:"
+        : "Hi Nabil, I'd like a website" + (biz ? " for " + biz : "") + ". Here's my estimate from your portfolio calculator:";
+      var lines = r.lines.map(function (l) {
+        return "- " + l.label + ": " + fmt(l.amount) + (l.monthly ? t("calc.permonth", "/month") : "");
+      });
+      var tail = L === "id"
+        ? ["- Timeline: " + (r.express ? "Kilat" : "Standar") + " (" + r.days[0] + "–" + r.days[1] + " hari)",
+           "- Total estimasi: " + fmt(r.total),
+           "- DP 50%: " + fmt(r.dp) + " (sisa " + fmt(r.remaining) + " setelah online)",
+           "Boleh dibantu langkah berikutnya?"]
+        : ["- Timeline: " + (r.express ? "Express" : "Standard") + " (" + r.days[0] + "–" + r.days[1] + " days)",
+           "- Estimated total: " + fmt(r.total),
+           "- 50% deposit: " + fmt(r.dp) + " (remaining " + fmt(r.remaining) + " after launch)",
+           "Could you help me with the next steps?"];
+      return [head].concat(lines, tail).join("\n");
+    }
+    calc.addEventListener("input", render);
+    calc.addEventListener("change", render);
+    document.addEventListener("langchange", render);
+    calc.querySelector("#calc-send").addEventListener("click", function () {
+      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(waMessage()), "_blank", "noopener");
     });
-    calcTotal();
+    render();
   }
 
   /* ---------- statistik GitHub live ---------- */
